@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local Claude config
+.claude/
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
