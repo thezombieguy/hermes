@@ -68,6 +68,8 @@ Edit `.env`:
 ```env
 OLLAMA_URL=http://localhost:11434   # or your remote Ollama server
 PROXY_PORT=4001
+CLASSIFIER_MODEL=qwen2.5:7b         # optional: override default classifier model
+LOCAL_MODEL=qwen3-coder:30b         # optional: override default local model
 ```
 
 **5. Pull the required Ollama models**
@@ -164,6 +166,8 @@ Logs available at `/tmp/hermes.log`.
 |---|---|---|
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server URL |
 | `PROXY_PORT` | `4001` | Port Hermes listens on |
+| `CLASSIFIER_MODEL` | `qwen2.5:7b` | Local model used for task classification |
+| `LOCAL_MODEL` | `qwen3-coder:30b` | Local model used for coding tasks |
 
 ---
 
