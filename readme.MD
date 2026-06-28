@@ -160,6 +160,32 @@ Logs available at `/tmp/hermes.log`.
 
 ---
 
+## Dashboard
+
+Hermes records every request to a local SQLite database (`~/.hermes/metrics.db`) and serves a live
+dashboard at:
+
+```
+http://localhost:4001/dashboard
+```
+
+The dashboard auto-refreshes every 2 seconds and shows:
+
+- **Loaded models + VRAM** — pulled live from Ollama's `/api/ps` (degrades gracefully if Ollama is down)
+- **Totals** — request counts (local vs cloud) and cumulative token usage
+- **Recent requests** — the last 50 requests with route, model, timing, tokens, and throughput
+
+For **local** (Ollama) requests, Hermes captures tokens in/out and tokens/sec by tapping the final
+streaming chunk. For **cloud** (Anthropic) requests it records routing and timing only — request
+bodies are never parsed or stored.
+
+JSON is also available directly:
+
+- `GET /api/metrics` — recent history + totals
+- `GET /api/ps` — loaded-model passthrough
+
+---
+
 ## Configuration Reference
 
 | Variable | Default | Description |
@@ -168,6 +194,7 @@ Logs available at `/tmp/hermes.log`.
 | `PROXY_PORT` | `4001` | Port Hermes listens on |
 | `CLASSIFIER_MODEL` | `qwen2.5:7b` | Local model used for task classification |
 | `LOCAL_MODEL` | `qwen3-coder:30b` | Local model used for coding tasks |
+| `METRICS_DB` | `~/.hermes/metrics.db` | SQLite database for request metrics |
 
 ---
 
