@@ -40,8 +40,8 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 ANTHROPIC_URL = "https://api.anthropic.com"
 PORT = int(os.environ.get("PROXY_PORT", "4001"))
 
-CLASSIFIER_MODEL = "qwen2.5:7b"
-LOCAL_MODEL = "qwen3-coder:30b"
+CLASSIFIER_MODEL = os.environ.get("CLASSIFIER_MODEL", "qwen2.5:7b")
+LOCAL_MODEL = os.environ.get("LOCAL_MODEL", "qwen3-coder:30b")
 
 # Params stripped for ALL requests
 STRIP_PARAMS = {
